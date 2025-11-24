@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test SignalR</title>
+    <!-- jQuery correcto -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- SignalR clásico 2.4.2 (NO es el de Core) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/signalr.js/2.4.2/jquery.signalR.min.js"></script>
+</head>
+
+<body>
+<script>
+    var connection = $.hubConnection("https://devadmin.sedisolutions.co:444/API_SIS/signalr//start?transport=webSockets&clientProtocol=2.1&EmpresaUniqueID=4cbdd00d-3241-48ab-9056-0a46f6eefdf5&UsuarioUniqueID=3fb71883-75bd-497b-aaab-52aaf591b0a9&SucursalUniqueID=1646b232-9d50-4b5f-9dd9-8af84e84c43b&OpcionMenu=nom%2Fjefes%2Fsolicitudescambioscontratos&connectionToken=cRW1Mcx7zHqs%2BNo33su8AE8hU3AecSlyO%2BRA62Vd70pbIKiXW%2BynwBRQ%2B1ahuCFifaQbe%2Fkyl%2FzmpRJE8G2FZxsGhSBsW6IYXjuuyrOHfX%2FzyOeTAWNuKveZPIOZw8YL&connectionData=%5B%7B%22name%22%3A%22hubnotificaciones%22%7D%5D&_=1763494206988");
+
+    var hub = connection.createHubProxy("mobileChatHub");
+
+    hub.on("SincronizarOpcionMenuEmpresa", function (data) {
+        console.log("Mensaje recibido:", data);
+    });
+
+    // Iniciar conexión
+    connection.start()
+        .done(() => console.log("Conectado a SignalR"))
+        .fail(err => console.error("Error al conectar:", err));
+</script>
+</body>
+</html>
